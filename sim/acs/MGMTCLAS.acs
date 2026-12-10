@@ -1,0 +1,17 @@
+/*********************************************************************/
+/* MANAGEMENT CLASS ACS ROUTINE - TREASURE BEACH                      */
+/* Decides backup frequency/versions, migration and expiry.          */
+/*********************************************************************/
+PROC MGMTCLAS
+  FILTLIST CRITICAL INCLUDE(PROD.PAY*.**,PROD.CARDS.**,PROD.LEDGER.**)
+  FILTLIST AUDIT    INCLUDE(**.AUDIT*,**.SMF*)
+  FILTLIST NOMIG    INCLUDE(DB2P.**)
+  SELECT
+    WHEN (&DSTYPE = 'GDS')       SET &MGMTCLAS = 'MCGDG'
+    WHEN (&DSN = &AUDIT)         SET &MGMTCLAS = 'MCAUDIT'
+    WHEN (&DSN = &CRITICAL)      SET &MGMTCLAS = 'MCCRIT'
+    WHEN (&DSN = &NOMIG)         SET &MGMTCLAS = 'MCNOMIG'
+    WHEN (&HLQ = 'TEST')         SET &MGMTCLAS = 'MCSHORT'
+    OTHERWISE                    SET &MGMTCLAS = 'MCSTD'
+  END
+END

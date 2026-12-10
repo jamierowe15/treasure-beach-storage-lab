@@ -1,0 +1,22 @@
+/*********************************************************************/
+/* STORAGE CLASS ACS ROUTINE - TREASURE BEACH                         */
+/* NULL storage class = not SMS-managed (tape, system data, temp).   */
+/* SCCRIT goes to mirrored DASD with Safeguarded Copy.              */
+/*********************************************************************/
+PROC STORCLAS
+  FILTLIST SYSDATA  INCLUDE(SYS1.**,SYS2.**,CATALOG.**)
+  FILTLIST CRITICAL INCLUDE(PROD.PAY*.**,PROD.CARDS.**,PROD.LEDGER.**)
+  FILTLIST TAPEUNIT INCLUDE(TAPE*,3490,3590,VTS*)
+  IF &ACSENVIR = 'RECALL' THEN DO
+    SET &STORCLAS = 'SCSTD'
+    EXIT
+  END
+  SELECT
+    WHEN (&DSN = &SYSDATA)       SET &STORCLAS = ''
+    WHEN (&UNIT = &TAPEUNIT)     SET &STORCLAS = ''
+    WHEN (&DSTYPE = 'TEMP')      SET &STORCLAS = 'SCWORK'
+    WHEN (&DSN = &CRITICAL)      SET &STORCLAS = 'SCCRIT'
+    WHEN (&HLQ = 'DB2P')         SET &STORCLAS = 'SCDB2'
+    OTHERWISE                    SET &STORCLAS = 'SCSTD'
+  END
+END

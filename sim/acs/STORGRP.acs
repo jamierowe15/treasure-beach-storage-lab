@@ -1,0 +1,16 @@
+/*********************************************************************/
+/* STORAGE GROUP ACS ROUTINE - TREASURE BEACH                         */
+/* Only runs for SMS-managed data (storage class not null).          */
+/*********************************************************************/
+PROC STORGRP
+  SELECT (&STORCLAS)
+    WHEN ('SCCRIT')   SET &STORGRP = 'SGPROD'
+    WHEN ('SCDB2')    SET &STORGRP = 'SGDB2'
+    WHEN ('SCWORK')   SET &STORGRP = 'SGWORK'
+    OTHERWISE DO
+      IF &HLQ = 'TEST' THEN SET &STORGRP = 'SGTEST'
+      ELSE IF &SIZE > 2GB THEN SET &STORGRP = 'SGLARGE','SGPROD'
+      ELSE SET &STORGRP = 'SGPROD'
+    END
+  END
+END

@@ -1,0 +1,23 @@
+name: Erase lab data from z/OS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    name: Delete HLQ.TBLAB.** on IBM Z Xplore (incl. migrated copies and HSM backups)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ZXPLORE_USER: ${{ secrets.ZXPLORE_USER }}
+      ZXPLORE_PASSWORD: ${{ secrets.ZXPLORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install -g @zowe/cli@zowe-v3-lts --no-fund --no-audit
+      - run: bash zos/cleanup_zos.sh

@@ -1,0 +1,136 @@
+name: Treasure Beach Storage Lab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulators:
+    name: Simulators (SMS ACS, HSM, CA1, CA7, TDMF/zDMF, paging, encryption, DR)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the AES library used for the encryption test
+        run: pip install --quiet cryptography
+      - name: Run every simulator
+        run: python sim/run_all.py results/sim
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sim-results
+          path: results/sim/
+          retention-days: 90
+
+  zos:
+    name: Real z/OS on IBM Z Xplore (JCL, VSAM, catalogs, IEBCOPY, REXX/CLIST, DFSMSdss, DFSMShsm)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ZXPLORE_USER: ${{ secrets.ZXPLORE_USER }}
+      ZXPLORE_PASSWORD: ${{ secrets.ZXPLORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the Z Xplore secrets
+        id: secrets
+        run: |
+          if [ -z "$ZXPLORE_USER" ] || [ -z "$ZXPLORE_PASSWORD" ]; then
+            echo "::warning::ZXPLORE_USER / ZXPLORE_PASSWORD secrets are missing - z/OS part skipped. Run RUN-LAB.bat to add them."
+            echo "have=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.have == 'true'
+        with:
+          node-version: "20"
+      - name: Install Zowe CLI (v3 LTS)
+        if: steps.secrets.outputs.have == 'true'
+        run: |
+          npm install -g @zowe/cli@zowe-v3-lts --no-fund --no-audit
+          zowe --version
+      - name: Run the nine z/OS jobs and analyse the spool
+        if: steps.secrets.outputs.have == 'true'
+        run: bash zos/run_zos.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zos-results
+          path: results/zos/
+          retention-days: 90
+          if-no-files-found: ignore
+
+  servicenow:
+    name: ServiceNow - incidents for CRIT space, change requests (optional)
+    needs: [simulators, zos]
+    if: always() && vars.RUN_SERVICENOW == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SN_INSTANCE: ${{ secrets.SN_INSTANCE }}
+      SN_USER: ${{ secrets.SN_USER }}
+      SN_PASSWORD: ${{ secrets.SN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sim-results
+          path: results/sim
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: zos-results
+          path: results/zos
+      - name: Create the ServiceNow records
+        run: python3 servicenow/push.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: servicenow-results
+          path: results/servicenow/
+          if-no-files-found: ignore
+
+  checklist:
+    name: Requirements checklist
+    needs: [simulators, zos, servicenow]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: sim-results
+          path: results/sim
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: zos-results
+          path: results/zos
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: servicenow-results
+          path: results/servicenow
+      - name: Build the checklist
+        run: |
+          set +e
+          python3 tools/build_checklist.py results > checklist-out.txt
+          rc=$?
+          cat checklist-out.txt >> "$GITHUB_STEP_SUMMARY"
+          cat checklist-out.txt
+          cp -r docs results/docs
+          cp README.md results/
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: treasure-beach-results
+          path: results/
+          retention-days: 90

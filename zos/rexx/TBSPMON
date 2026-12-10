@@ -1,0 +1,69 @@
+/* REXX ------------------------------------------------------------ */
+/* TBSPMON  WARN CRIT                                                */
+/* Space-utilisation monitor. Reads data set names from DD DSLIST,   */
+/* runs LISTDSI on each (NORECALL, so a migrated data set is         */
+/* reported, not recalled) and prints one line per data set:        */
+/*   TBSPMON|dsn|dsorg|units|alloc|used|pct|extents|status|          */
+/*          storclas|mgmtclas|dataclas|volume                        */
+/* Status: OK, WARN (>= WARN%), CRIT (>= CRIT%), MIGRATED, NOTFOUND. */
+/* Return code: 0 all OK, 4 any WARN/CRIT/MIGRATED, 8 any error.     */
+/* ----------------------------------------------------------------- */
+parse arg warn crit .
+if \datatype(warn,'W') then warn = 80
+if \datatype(crit,'W') then crit = 90
+"EXECIO * DISKR DSLIST (STEM DS. FINIS"
+if rc <> 0 then do
+  say 'TBSPMON: cannot read DD DSLIST, rc='rc
+  exit 8
+end
+maxrc = 0
+nok = 0; nwarn = 0; ncrit = 0; nmig = 0; nerr = 0
+say 'TBSPMON: space check  warn='warn'%  crit='crit'%'
+say left('DATA SET',30) left('ORG',4) right('ALLOC',6) right('USED',6),
+    right('PCT',4) right('EXT',4) left(' STATUS',9) 'SC/MC/DC'
+do i = 1 to ds.0
+  dsn = strip(substr(ds.i,1,72))
+  if dsn = '' | left(dsn,1) = '*' then iterate
+  x = LISTDSI("'"dsn"'" 'NORECALL')
+  org = sysdsorg; units = sysunits
+  alloc = sysalloc; used = sysused; ext = sysextents
+  sc = sysstorclass; mc = sysmgmtclass; dc = sysdataclass
+  vol = sysvolume
+  pct = 'N/A'
+  select
+    when x = 0 | x = 4 then do
+      if \datatype(used,'N') & datatype(sysusedpages,'N') ,
+         & datatype(sysallocpages,'N') then do
+        used = sysusedpages; alloc = sysallocpages; units = 'PAGE'
+      end
+      if datatype(used,'N') & datatype(alloc,'N') & alloc > 0 then
+        pct = trunc(used * 100 / alloc)
+      select
+        when \datatype(pct,'W') then status = 'OK'
+        when pct >= crit then status = 'CRIT'
+        when pct >= warn then status = 'WARN'
+        otherwise status = 'OK'
+      end
+    end
+    when sysreason = 9 then status = 'MIGRATED'
+    when sysreason = 5 then status = 'NOTFOUND'
+    otherwise status = 'ERROR'sysreason
+  end
+  select
+    when status = 'OK' then nok = nok + 1
+    when status = 'WARN' then nwarn = nwarn + 1
+    when status = 'CRIT' then ncrit = ncrit + 1
+    when status = 'MIGRATED' then nmig = nmig + 1
+    otherwise nerr = nerr + 1
+  end
+  if status <> 'OK' then maxrc = max(maxrc, 4)
+  if left(status,5) = 'ERROR' then maxrc = 8
+  say left(dsn,30) left(org,4) right(alloc,6) right(used,6),
+      right(pct,4) right(ext,4) ' 'left(status,8) sc'/'mc'/'dc
+  say 'TBSPMON|'dsn'|'org'|'units'|'alloc'|'used'|'pct'|'ext'|',
+      ||status'|'sc'|'mc'|'dc'|'vol
+end
+say 'TBSPMON: OK='nok 'WARN='nwarn 'CRIT='ncrit 'MIGRATED='nmig,
+    'OTHER='nerr
+if ncrit > 0 then say 'TBSPMON: ACTION - CRIT data sets need space now'
+exit maxrc

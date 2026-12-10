@@ -1,0 +1,18 @@
+/* REXX ------------------------------------------------------------ */
+/* TBFILL  DDNAME COUNT                                              */
+/* Writes COUNT 80-byte records to an allocated DD so the space      */
+/* monitor has data sets filled to known levels.                     */
+/* ----------------------------------------------------------------- */
+parse upper arg dd count .
+if dd = '' | \datatype(count,'W') then do
+  say 'TBFILL: usage  %TBFILL ddname count'
+  exit 8
+end
+do i = 1 to count
+  rec.i = left('TBLAB' right(i,7,'0') dd,
+          'STORAGE GROUP FILL RECORD - BACKUP/MIGRATE/EXPIRE DATA', 80)
+end
+"EXECIO" count "DISKW" dd "(STEM REC. FINIS"
+rc_w = rc
+say 'TBFILL:' dd 'records written:' count 'EXECIO rc='rc_w
+exit rc_w

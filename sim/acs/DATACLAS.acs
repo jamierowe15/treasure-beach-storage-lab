@@ -1,0 +1,17 @@
+/*********************************************************************/
+/* DATA CLASS ACS ROUTINE - TREASURE BEACH                            */
+/* Picks space/record defaults, extended format and compression.     */
+/*********************************************************************/
+PROC DATACLAS
+  FILTLIST VSAMLLQ  INCLUDE(KSDS,ESDS,RRDS,*IDX,VSAM)
+  FILTLIST BIGDATA  INCLUDE(PROD.**.ARCHIVE,PROD.**.HIST*)
+  FILTLIST LOADLIB  INCLUDE(**.LOADLIB,**.LOAD)
+  SELECT
+    WHEN (&DSORG = 'VS' && &LLQ = &VSAMLLQ)  SET &DATACLAS = 'DCVSAM'
+    WHEN (&DSN = &BIGDATA)                  SET &DATACLAS = 'DCCOMPEF'
+    WHEN (&DSN = &LOADLIB)                  SET &DATACLAS = 'DCPDSE'
+    WHEN (&DSORG = 'PO')                    SET &DATACLAS = 'DCPDSE'
+    WHEN (&SIZE > 500MB)                    SET &DATACLAS = 'DCLARGE'
+    OTHERWISE                               SET &DATACLAS = 'DCSEQ'
+  END
+END

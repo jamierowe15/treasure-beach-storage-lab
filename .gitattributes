@@ -1,0 +1,9 @@
+*.sh   text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.jcl  text eol=lf
+*.acs  text eol=lf
+*.sas  text eol=lf
+zos/rexx/* text eol=lf
+*.bat  text eol=crlf
+*.ps1  text eol=crlf

@@ -1,0 +1,8 @@
+PROC 0 HLQ()
+/* CLIST - list every catalog entry under the lab's high-level      */
+/* qualifiers and report the condition code (catalog audit helper). */
+CONTROL NOMSG NOFLUSH
+WRITE TBCLIST: CATALOG ENTRIES UNDER &HLQ
+LISTCAT LEVEL(&HLQ) NAME
+WRITE TBCLIST: DONE, LASTCC=&LASTCC
+EXIT CODE(0)
