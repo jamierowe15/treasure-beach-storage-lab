@@ -15,8 +15,8 @@ jobs:
       ZXPLORE_USER: ${{ secrets.ZXPLORE_USER }}
       ZXPLORE_PASSWORD: ${{ secrets.ZXPLORE_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "20"
       - run: npm install -g @zowe/cli@zowe-v3-lts --no-fund --no-audit

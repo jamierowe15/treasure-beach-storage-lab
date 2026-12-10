@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b1d3a" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="230" rx="18" fill="#0b1d3a"/>
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <text x="40" y="50" font-size="22" font-weight="700" fill="#ffffff">Latest run</text>
+    <text x="1160" y="50" font-size="15" fill="#9fb3d1" text-anchor="end">{{DATE}}</text>
+    <g filter="url(#sh)">
+      <rect x="40" y="76" width="260" height="120" rx="14" fill="#123227"/>
+      <rect x="320" y="76" width="260" height="120" rx="14" fill="#3a2a0e"/>
+      <rect x="600" y="76" width="260" height="120" rx="14" fill="#16294a"/>
+      <rect x="880" y="76" width="280" height="120" rx="14" fill="#2a1f45"/>
+    </g>
+    <text x="64" y="146" font-size="54" font-weight="800" fill="#5ee39b">{{ZREAL}}</text>
+    <text x="64" y="178" font-size="15" fill="#cdeedd">functions run on real z/OS</text>
+    <text x="344" y="146" font-size="54" font-weight="800" fill="#ffc86b">{{SIMPASS}}<tspan font-size="26" fill="#d9b77a">/{{SIMTOTAL}}</tspan></text>
+    <text x="344" y="178" font-size="15" fill="#f1dfbd">simulator checks passed</text>
+    <text x="624" y="146" font-size="54" font-weight="800" fill="#8fb4e6">{{REQS}}</text>
+    <text x="624" y="178" font-size="15" fill="#d3e0f3">requirements mapped · {{GAP}} gaps</text>
+    <text x="904" y="146" font-size="54" font-weight="800" fill="#c3a6ff">{{SN}}</text>
+    <text x="904" y="178" font-size="15" fill="#e2d6ff">ServiceNow records opened</text>
+  </g>
+</svg>

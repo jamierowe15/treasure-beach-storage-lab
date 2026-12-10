@@ -1,0 +1,8 @@
+STORAGE GROUP REPORT (same output as sas/storage_report.sas)
+GROUP      CAP MB  USED MB    PCT  MAX VOL  STATUS
+SGDB2      102172    86845   85.0     90.0  WARN
+SGML1       51086    33205   65.0     70.0  OK
+SGPAGE      17028     3830   22.5     25.0  OK
+SGPROD      68114    50488   74.1     91.0  CRIT
+SGTEST      17028     8514   50.0     70.0  OK
+SGWORK       5676     4115   72.5     95.0  CRIT

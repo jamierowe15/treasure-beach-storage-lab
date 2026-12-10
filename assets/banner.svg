@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1d3a"/>
+      <stop offset="0.55" stop-color="#1f3864"/>
+      <stop offset="0.85" stop-color="#c0603a"/>
+      <stop offset="1" stop-color="#f2a65a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe6a8"/>
+      <stop offset="0.6" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ff8c42" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#127a8a"/>
+      <stop offset="1" stop-color="#0a3d55"/>
+    </linearGradient>
+    <linearGradient id="disk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2b4a7a"/>
+      <stop offset="0.5" stop-color="#5d86c4"/>
+      <stop offset="1" stop-color="#2b4a7a"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b1d3a" stop-opacity="0.85"/>
+      <stop offset="0.6" stop-color="#0b1d3a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0b1d3a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="90" cy="40" r="1.4"/><circle cx="210" cy="78" r="1"/><circle cx="330" cy="30" r="1.2"/>
+    <circle cx="520" cy="60" r="1"/><circle cx="640" cy="26" r="1.4"/><circle cx="760" cy="70" r="1"/>
+    <circle cx="1180" cy="44" r="1.2"/><circle cx="1240" cy="96" r="1"/><circle cx="1080" cy="22" r="1"/>
+  </g>
+  <circle cx="1010" cy="270" r="150" fill="url(#sun)"/>
+  <circle cx="1010" cy="270" r="62" fill="#ffd27a"/>
+  <!-- DASD volumes rising like a skyline -->
+  <g transform="translate(860,150)">
+    <g>
+      <rect x="0" y="24" width="64" height="96" fill="url(#disk)"/>
+      <ellipse cx="32" cy="120" rx="32" ry="10" fill="#2b4a7a"/>
+      <ellipse cx="32" cy="24" rx="32" ry="10" fill="#8fb4e6"/>
+      <rect x="10" y="50" width="44" height="3" fill="#9fe7c4" opacity="0.8"/>
+      <rect x="10" y="62" width="30" height="3" fill="#9fe7c4" opacity="0.6"/>
+    </g>
+    <g transform="translate(84,-30)">
+      <rect x="0" y="24" width="64" height="126" fill="url(#disk)"/>
+      <ellipse cx="32" cy="150" rx="32" ry="10" fill="#2b4a7a"/>
+      <ellipse cx="32" cy="24" rx="32" ry="10" fill="#8fb4e6"/>
+      <rect x="10" y="50" width="44" height="3" fill="#ffd27a" opacity="0.9"/>
+      <rect x="10" y="62" width="36" height="3" fill="#ffd27a" opacity="0.7"/>
+      <rect x="10" y="74" width="20" height="3" fill="#ffd27a" opacity="0.5"/>
+    </g>
+    <g transform="translate(168,10)">
+      <rect x="0" y="24" width="64" height="86" fill="url(#disk)"/>
+      <ellipse cx="32" cy="110" rx="32" ry="10" fill="#2b4a7a"/>
+      <ellipse cx="32" cy="24" rx="32" ry="10" fill="#8fb4e6"/>
+      <rect x="10" y="50" width="44" height="3" fill="#ff8c6b" opacity="0.9"/>
+    </g>
+    <g transform="translate(252,40)">
+      <rect x="0" y="8" width="90" height="62" rx="6" fill="#1b2f52" stroke="#8fb4e6" stroke-width="2"/>
+      <circle cx="28" cy="39" r="17" fill="none" stroke="#8fb4e6" stroke-width="3"/>
+      <circle cx="62" cy="39" r="17" fill="none" stroke="#8fb4e6" stroke-width="3"/>
+      <circle cx="28" cy="39" r="4" fill="#8fb4e6"/><circle cx="62" cy="39" r="4" fill="#8fb4e6"/>
+    </g>
+  </g>
+  <!-- sea -->
+  <path d="M0 300 C 160 280, 320 320, 480 300 S 800 280, 960 300 S 1200 320, 1280 300 L1280 400 L0 400 Z" fill="url(#sea)"/>
+  <path d="M0 330 C 200 312, 380 350, 600 332 S 980 312, 1280 336 L1280 400 L0 400 Z" fill="#0a3d55" opacity="0.9"/>
+  <path d="M0 362 C 220 348, 420 378, 660 362 S 1040 346, 1280 366 L1280 400 L0 400 Z" fill="#f2d3a0"/>
+  <g stroke="#ffe6a8" stroke-width="3" stroke-linecap="round" opacity="0.6">
+    <line x1="960" y1="312" x2="1060" y2="312"/><line x1="980" y1="324" x2="1040" y2="324"/>
+  </g>
+  <rect width="760" height="335" fill="url(#fade)"/>
+  <!-- text -->
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <text x="64" y="98" fill="#9fe7c4" font-size="20" font-weight="600" letter-spacing="4">IBM Z  ·  z/OS  ·  DFSMS</text>
+    <text x="64" y="166" fill="#ffffff" font-size="62" font-weight="800">Treasure Beach</text>
+    <text x="64" y="226" fill="#ffd27a" font-size="50" font-weight="300">Storage Lab</text>
+    <text x="66" y="272" fill="#dbe6f5" font-size="21">Real mainframe storage jobs + tested simulators,</text>
+    <text x="66" y="300" fill="#dbe6f5" font-size="21">run end-to-end by one double-click.</text>
+  </g>
+</svg>

@@ -12,15 +12,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install the AES library used for the encryption test
         run: pip install --quiet cryptography
       - name: Run every simulator
         run: python sim/run_all.py results/sim
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: sim-results
@@ -35,7 +35,7 @@ jobs:
       ZXPLORE_USER: ${{ secrets.ZXPLORE_USER }}
       ZXPLORE_PASSWORD: ${{ secrets.ZXPLORE_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check the Z Xplore secrets
         id: secrets
         run: |
@@ -45,7 +45,7 @@ jobs:
           else
             echo "have=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.secrets.outputs.have == 'true'
         with:
           node-version: "20"
@@ -57,7 +57,7 @@ jobs:
       - name: Run the nine z/OS jobs and analyse the spool
         if: steps.secrets.outputs.have == 'true'
         run: bash zos/run_zos.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: zos-results
@@ -76,19 +76,19 @@ jobs:
       SN_USER: ${{ secrets.SN_USER }}
       SN_PASSWORD: ${{ secrets.SN_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
         with:
           name: sim-results
           path: results/sim
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         continue-on-error: true
         with:
           name: zos-results
           path: results/zos
       - name: Create the ServiceNow records
         run: python3 servicenow/push.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: servicenow-results
@@ -102,18 +102,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
         continue-on-error: true
         with:
           name: sim-results
           path: results/sim
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         continue-on-error: true
         with:
           name: zos-results
           path: results/zos
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         continue-on-error: true
         with:
           name: servicenow-results
@@ -128,7 +128,7 @@ jobs:
           cp -r docs results/docs
           cp README.md results/
           exit $rc
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: treasure-beach-results
