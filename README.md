@@ -98,16 +98,7 @@ results. `ERASE-LAB.bat` undoes it all.
 
 <!--SPACE-START-->
 ```text
-DATA SET                        ORG   ALLOC   USED   PCT  STATUS    SC/MC/DC
-Z67944.TBLAB.SPACE1             PS       12     12   100  CRIT      ZXPS/-/ZXPDX
-Z67944.TBLAB.SPACE2             PS       12      5    41  OK        ZXPS/-/ZXPDX
-Z67944.TBLAB.WITHRLS            PS        2      2   100  CRIT      ZXPS/-/ZXPDX
-Z67944.TBLAB.NORLS              PS       12      2    16  OK        ZXPS/-/ZXPDX
-Z67944.TBLAB.SEQ                PS        2      1    50  OK        ZXPS/-/ZXPD
-Z67944.TBLAB.PDS                PO        3      1    33  OK        ZXPS/-/ZXPD
-Z67944.TBLAB.PDSE               PO       36      5    13  OK        ZXPS/-/ZXPD
-Z67944.TBLAB.LIBCOPY            PO       12      1     8  OK        ZXPS/-/ZXPDX
-Z67944.TBLAB.EXEC               PO       12      1     8  OK        ZXPS/-/ZXPDX
+Run the lab, then PUBLISH.bat fills this in with the real monitor output.
 ```
 <!--SPACE-END-->
 
