@@ -53,9 +53,19 @@ if (Test-Path $chk) {
   $csv = Join-Path $res 'zos\space_report.csv'
   if (Test-Path $csv) {
     $rows = Import-Csv $csv | Where-Object { $_.job -eq 'TB05SPC' }
-    $lines = @('DATA SET                        ORG   ALLOC   USED   PCT  STATUS    SC/MC/DC')
+    $hasSms = @($rows | Where-Object { ($_.storclas + $_.mgmtclas + $_.dataclas).Trim() -ne '' }).Count -gt 0
+    $head = 'DATA SET                        ORG   ALLOC   USED   PCT  STATUS'
+    if ($hasSms) { $head += '    SC/MC/DC' }
+    $lines = @($head)
     foreach ($r in $rows) {
-      $lines += ('{0,-31} {1,-4} {2,6} {3,6} {4,5}  {5,-8}  {6}/{7}/{8}' -f $r.dsn, $r.dsorg, $r.alloc, $r.used, $r.pct, $r.status, $r.storclas, $r.mgmtclas, $r.dataclas)
+      $l = ('{0,-31} {1,-4} {2,6} {3,6} {4,5}  {5,-8}' -f $r.dsn, $r.dsorg, $r.alloc, $r.used, $r.pct, $r.status)
+      if ($hasSms) {
+        $sc = if ($r.storclas) { $r.storclas } else { '-' }
+        $mc = if ($r.mgmtclas) { $r.mgmtclas } else { '-' }
+        $dc = if ($r.dataclas) { $r.dataclas } else { '-' }
+        $l += "  $sc/$mc/$dc"
+      }
+      $lines += $l.TrimEnd()
     }
     $block = "<!--SPACE-START-->`n``````text`n" + ($lines -join "`n") + "`n```````n<!--SPACE-END-->"
     $readme = ReadText (Join-Path $Lab 'README.md')

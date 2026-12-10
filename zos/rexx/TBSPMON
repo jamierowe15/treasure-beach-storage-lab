@@ -24,7 +24,9 @@ say left('DATA SET',30) left('ORG',4) right('ALLOC',6) right('USED',6),
 do i = 1 to ds.0
   dsn = strip(substr(ds.i,1,72))
   if dsn = '' | left(dsn,1) = '*' then iterate
-  x = LISTDSI("'"dsn"'" 'NORECALL')
+  x = LISTDSI("'"dsn"'" 'NORECALL SMSINFO')
+  if x = 16 & sysreason <> 5 & sysreason <> 9 then ,
+    x = LISTDSI("'"dsn"'" 'NORECALL')   /* older z/OS: no SMSINFO */
   org = sysdsorg; units = sysunits
   alloc = sysalloc; used = sysused; ext = sysextents
   sc = sysstorclass; mc = sysmgmtclass; dc = sysdataclass
