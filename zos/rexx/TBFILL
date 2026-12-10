@@ -1,11 +1,33 @@
 /* REXX ------------------------------------------------------------ */
-/* TBFILL  DDNAME COUNT                                              */
-/* Writes COUNT 80-byte records to an allocated DD so the space      */
-/* monitor has data sets filled to known levels.                     */
+/* TBFILL  DDNAME COUNT | PCT%                                       */
+/* Writes 80-byte records to an allocated DD. COUNT writes that many */
+/* records; PCT% fills that share of the space SMS really allocated */
+/* (LISTDSI on the DD gives tracks and blocks per track), so the     */
+/* space monitor sees known levels whatever the data class does.     */
 /* ----------------------------------------------------------------- */
 parse upper arg dd count .
-if dd = '' | \datatype(count,'W') then do
-  say 'TBFILL: usage  %TBFILL ddname count'
+if dd = '' | count = '' then do
+  say 'TBFILL: usage  %TBFILL ddname count|pct%'
+  exit 8
+end
+if right(count,1) = '%' then do
+  pct = left(count, length(count)-1)
+  x = LISTDSI(dd 'FILE')
+  if x > 4 then do
+    say 'TBFILL: LISTDSI failed for' dd 'reason' sysreason
+    exit 8
+  end
+  tracks = sysalloc
+  if sysunits = 'CYLINDER' then tracks = sysalloc * systrkscyl
+  if \datatype(sysblkstrk,'W') | \datatype(sysblksize,'W') ,
+     | \datatype(syslrecl,'W') then rpt = 698  /* 3390, 27920/80 */
+  else rpt = sysblkstrk * (sysblksize % syslrecl)
+  count = trunc(tracks * rpt * pct / 100)
+  say 'TBFILL:' dd 'allocated' tracks 'tracks,' rpt 'records/track,',
+      'target' pct'% =' count 'records'
+end
+if \datatype(count,'W') then do
+  say 'TBFILL: count must be a number or a percentage'
   exit 8
 end
 do i = 1 to count

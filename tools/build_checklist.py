@@ -82,7 +82,7 @@ REQS = [
         ("CLIST", ["zos.clist"], [], ["zos/rexx/TBLSTC"]),
         ("SAS", [], ["sim.storage_report"], ["sas/storage_report.sas"]),
         ("Mainframe catalog structures", ["zos.catalog"], ["sim.catalog_vtoc"], []),
-        ("ServiceNow and ITIL", ["sn"], [], ["docs/ON-CALL-PLAYBOOK.md"]),
+        ("ServiceNow and ITIL (real ServiceNow instance)", ["sn"], [], ["docs/ON-CALL-PLAYBOOK.md"]),
         ("Endevor (Canadian and US implementations)", [], [], ["docs/STORAGE-CONCEPTS.md"]),
     ]),
     ("Mandatory qualifications", [
@@ -125,7 +125,7 @@ def judge(zids, sids, docs):
     return status, ev
 
 
-LABEL = {"REAL": "✅ Real z/OS", "SIM": "🟡 Simulated", "DOC": "📘 Documented", "GAP": "❌ Gap"}
+LABEL = {"REAL": "✅ Hands-on (real system)", "SIM": "🟡 Simulated", "DOC": "📘 Documented", "GAP": "❌ Gap"}
 rows, counts = [], {k: 0 for k in LABEL}
 for section, reqs in REQS:
     for text, zids, sids, docs in reqs:

@@ -26,7 +26,8 @@ ABEND_RE = re.compile(r"IEF472I\s+(\S+)\s+(\S+)(?:\s+\S+)?\s+-\s+COMPLETION CODE
 NOTRUN_RE = re.compile(r"IEF272I\s+(\S+)\s+(\S+)(?:\s+\S+)?\s+-\s+STEP WAS NOT EXECUTED")
 BLOCK_WORDS = ("NOT AUTHORIZED", "INSUFFICIENT", "IKJ56500I", "ARC1001I", "ARC1101I",
                "ARC1201I", "ARC1301I", "ARC0050", "NOT ACTIVE", "ICH408I",
-               "COMMAND NOT FOUND", "INVALID COMMAND", "FAILED, RC")
+               "COMMAND NOT FOUND", "INVALID COMMAND", "FAILED, RC", "ARC1005I",
+               "IKJ56712I", "INVALID KEYWORD")
 
 
 def read_job(name):
@@ -126,8 +127,10 @@ def probe(cid, title, job, step, evidence, good_detail=""):
     if step_ok(j, step):
         add(cid, title, "probe", "REAL", f"{step} {step_desc(j, step)} {good_detail}".strip(), evidence)
     else:
-        add(cid, title, "probe", "BLOCKED",
-            f"{step} {step_desc(j, step)} {first_msg(text)}".strip(), evidence)
+        why = first_msg(text)
+        if step_desc(j, step) == "ABEND 306":
+            why = "S306: this user ID is not authorised to run the program (RACF PROGRAM control)"
+        add(cid, title, "probe", "BLOCKED", f"{step} {step_desc(j, step)} {why}".strip(), evidence)
 
 
 # ---------------------------------------------------------------- job 1: allocation + SMS
@@ -296,8 +299,12 @@ if j:
             line = next((l for c in mine for l in c[1:] if any(w in l.upper() for w in BLOCK_WORDS)), "")
             add(cid, titles[cid], "probe", "BLOCKED", line[:160] or blocked[0], "spool/TB07HSM/HSM")
         else:
-            out = next((l for c in mine for l in c[1:] if l), "command accepted")
-            add(cid, titles[cid], "probe", "REAL", out[:160], "spool/TB07HSM/HSM")
+            arc = next((l for c in mine for l in c[1:] if re.match(r"ARC\d{4}I", l)
+                        or "DSNAME" in l.upper()), "")
+            if arc:
+                add(cid, titles[cid], "probe", "REAL", arc[:160], "spool/TB07HSM/HSM")
+            else:
+                add(cid, titles[cid], "probe", "BLOCKED", "no response from DFSMShsm", "spool/TB07HSM/HSM")
     mig = [r for r in rows if r["job"] == "TB07HSM" and r["status"] == "MIGRATED"]
     if mig:
         add("zos.hsm_monitor", "Space monitor sees a migrated data set without recalling it", "probe",
