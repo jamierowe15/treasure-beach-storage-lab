@@ -125,7 +125,7 @@ def judge(zids, sids, docs):
     return status, ev
 
 
-LABEL = {"REAL": "✅ Hands-on (real system)", "SIM": "🟡 Simulated", "DOC": "📘 Documented", "GAP": "❌ Gap"}
+LABEL = {"REAL": "✅ Hands-on (real system)", "SIM": "🟡 Simulated", "DOC": "📘 Documented", "GAP": "⚪ Gap"}
 rows, counts = [], {k: 0 for k in LABEL}
 for section, reqs in REQS:
     for text, zids, sids, docs in reqs:

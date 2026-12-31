@@ -9,7 +9,7 @@
 | ✅ Hands-on (real system) | 17 |
 | 🟡 Simulated | 17 |
 | 📘 Documented | 10 |
-| ❌ Gap | 0 |
+| ⚪ Gap | 0 |
 
 ## Key accountabilities
 
