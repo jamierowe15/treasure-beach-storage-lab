@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Shared helpers for the simulators: a check recorder and a log writer."""
 import os
 

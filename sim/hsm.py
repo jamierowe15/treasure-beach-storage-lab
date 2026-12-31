@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """DFSMShsm simulator: 60 days of a production storage group.
 
 Each night: automatic backup (versions kept per management class), then

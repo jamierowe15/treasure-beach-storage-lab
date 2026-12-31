@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Data lifecycle protections: pervasive encryption, compression,
 immutable (Safeguarded) copies, and extent reduction.
 

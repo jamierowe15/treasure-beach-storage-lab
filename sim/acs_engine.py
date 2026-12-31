@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """A small interpreter for the SMS ACS routine language.
 
 Supports the parts of ACS used by most shops' routines:

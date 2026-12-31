@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """TDMF (volume-level) and zDMF (data-set-level) migration simulators.
 
 TDMF: copy an online source volume to a new-array target while the

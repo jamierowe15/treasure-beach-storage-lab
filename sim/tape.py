@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """CA 1-style tape management, vaulting and electronic replication.
 
 Tape management catalog (TMC) with the usual retention types:

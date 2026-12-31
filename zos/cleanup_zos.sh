@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Deletes every data set the lab created on z/OS (HLQ.TBLAB.**), including
 # migrated copies and HSM backup versions. Used by ERASE-LAB.bat.
 set -uo pipefail

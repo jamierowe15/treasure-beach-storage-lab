@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 *.sh   text eol=lf
 *.py   text eol=lf
 *.yml  text eol=lf

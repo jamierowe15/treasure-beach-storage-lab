@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Treasure Beach Storage Lab - real z/OS part (IBM Z Xplore via Zowe CLI)
 set -uo pipefail
 source "$(dirname "$0")/zos_common.sh"

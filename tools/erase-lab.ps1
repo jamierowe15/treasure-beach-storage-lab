@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Treasure Beach Storage Lab - undo everything the lab did (called by ERASE-LAB.bat)
 #  1. deletes every data set the lab made on z/OS (<ID>.TBLAB.**, migrated copies, HSM backups)
 #  2. deletes the results folder on your Desktop

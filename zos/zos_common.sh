@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Shared setup for the IBM Z Xplore scripts: Zowe connection + helpers.
 # Needs ZXPLORE_USER and ZXPLORE_PASSWORD in the environment.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

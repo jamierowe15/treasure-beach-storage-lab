@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """SMS: run the four ACS routines (sim/acs/*.acs) against sample allocations
 and check every class/storage-group decision, the same way a storage admin
 tests ACS changes (ISMF option 7.4 - test ACS routines) before activating them."""

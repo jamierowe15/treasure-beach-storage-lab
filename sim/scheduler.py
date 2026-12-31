@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """CA 7-style schedule for the nightly storage housekeeping network.
 
 Jobs have time windows, predecessors (requirements) and triggers. One night

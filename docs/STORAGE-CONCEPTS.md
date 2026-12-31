@@ -44,3 +44,5 @@
 ## Products I have not used hands-on
 - **Rocket MXI** - a z/OS system information display tool. **HRM** - I would ask the team which tool they mean and how they use it.
 - **Endevor** - source and change management; storage teams usually meet it when JCL/PROC/REXX changes are promoted through stages and shipped to both Canadian and US systems.
+
+<!-- SPDX-License-Identifier: MIT -->

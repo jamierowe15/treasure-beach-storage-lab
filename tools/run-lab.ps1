@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Treasure Beach Storage Lab - one-click runner (called by RUN-LAB.bat)
 # Puts the lab in a PRIVATE GitHub repo, stores your IBM Z Xplore login as
 # GitHub secrets, runs everything on GitHub's computers, then downloads the

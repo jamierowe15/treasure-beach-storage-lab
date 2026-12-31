@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """DASD and tape resource assignment, storage-group hygiene, paging data
 sets, and catalog/VTOC consistency.
 

@@ -12,3 +12,5 @@
 
 Hand-over notes always list: what alerted, what was done, what is still open, and
 which change or incident numbers were raised.
+
+<!-- SPDX-License-Identifier: MIT -->

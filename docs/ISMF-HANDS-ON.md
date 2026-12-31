@@ -18,3 +18,5 @@ while the `<ID>.TBLAB` data sets still exist.
 6. **Options 3, 4, 5** - list the management, data and storage classes defined on
    the system and read their attributes (backup versions, migration age, expiry).
 7. Screenshot the data set list and one management class for your notes.
+
+<!-- SPDX-License-Identifier: MIT -->

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Disaster recovery test: the production site is declared lost; the
 recovery site comes up from replicated DASD (mirrored volumes) and the
 replicated tape grid, in the order a storage team follows. RPO and RTO

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Run every simulator and write results/sim/summary.json.
 Usage: python3 sim/run_all.py [output-dir]"""
 import csv

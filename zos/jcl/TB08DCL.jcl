@@ -17,3 +17,4 @@
 //SYSIN    DD *
   PRINT INDATASET(@HLQ@.DCOLLECT) DUMP COUNT(5)
 /*
+//* SPDX-License-Identifier: MIT

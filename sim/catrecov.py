@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Catalog backup and forward recovery (the job Rocket CR+ / Catalog
 RecoveryPlus does): a nightly catalog backup plus a journal of every catalog
 change since (from SMF type 61/65/66 records). When the catalog breaks, the
